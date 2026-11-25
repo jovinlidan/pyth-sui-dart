@@ -1,8 +1,44 @@
+import 'dart:typed_data';
+
 import 'package:pyth_sui_dart/pyth_sui_dart.dart';
 import 'package:sui_dart/grpc/sui_grpc_client.dart';
+import 'package:sui_dart/sui.dart' show Transaction;
 import 'package:test/test.dart';
 
+class _OfflinePyth extends SuiPythClient {
+  _OfflinePyth()
+    : super(
+        client: SuiGrpcClient(
+          SuiGrpcClientOptions(baseUrl: '127.0.0.1', port: 1),
+        ),
+        pythStateId: '0x0',
+        wormholeStateId: '0x0',
+      );
+
+  @override
+  Future<String> getWormholePackageId() async => '0x5';
+}
+
 void main() {
+  test('verifyVaas returns the verified vaa of each message', () async {
+    final tx = Transaction();
+    final verified = await _OfflinePyth().verifyVaas([
+      Uint8List.fromList([1, 2, 3]),
+      Uint8List.fromList([4, 5, 6]),
+    ], tx);
+
+    expect(verified, [
+      {
+        r'$kind': 'NestedResult',
+        'NestedResult': [0, 0],
+      },
+      {
+        r'$kind': 'NestedResult',
+        'NestedResult': [1, 0],
+      },
+    ]);
+  });
+
   group('Integration: SuiPriceServiceConnection (Hermes, mainnet)', () {
     late SuiPriceServiceConnection conn;
 

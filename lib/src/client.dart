@@ -74,7 +74,7 @@ class SuiPythClient {
           tx.object(SUI_CLOCK_OBJECT_ID),
         ],
       );
-      verifiedVaas.add(res[0]);
+      verifiedVaas.add(Map<String, Object>.from(res[0]));
     }
     return verifiedVaas;
   }

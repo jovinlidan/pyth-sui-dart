@@ -1,3 +1,9 @@
+## 4.5.1
+
+### Fixed
+
+- `verifyVaas` threw a type error with `sui_dart` 0.14, so price updates could not be built.
+
 ## 4.5.0
 
 ### Changed
