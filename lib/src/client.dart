@@ -43,8 +43,12 @@ class SuiPythClient {
   /// so the latest published package is used after upgrades.
   Future<String> getPackageId(String objectId) async {
     final fields = await _fetchObjectFields(objectId);
-    final upgradeCap = fields?['upgrade_cap'];
-    if (upgradeCap is Map<String, dynamic>) {
+    var upgradeCap = fields?['upgrade_cap'];
+    // Some views nest a struct as `{type, fields}`; others flatten it.
+    if (upgradeCap is Map && upgradeCap['fields'] is Map) {
+      upgradeCap = upgradeCap['fields'];
+    }
+    if (upgradeCap is Map) {
       final pkg = upgradeCap['package'];
       if (pkg is String && pkg.isNotEmpty) return pkg;
     }
