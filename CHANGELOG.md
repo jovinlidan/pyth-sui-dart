@@ -2,7 +2,7 @@
 
 ### Changed
 
-- Require `sui_dart` `^0.15.0`.
+- Require `sui_dart` `^0.15.0`, `http` `^1.6.0` and `decimal` `^3.2.7`.
 - Synced with `@pythnetwork/pyth-sui-js` 4.0.0.
 - `getPackageId` reads `upgrade_cap` both as a flat field map and as a nested `{type, fields}` struct.
 
