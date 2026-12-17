@@ -1,3 +1,9 @@
+## 4.7.0
+
+### Changed
+
+- Require `sui_dart` `^0.16.0`.
+
 ## 4.6.0
 
 ### Changed
